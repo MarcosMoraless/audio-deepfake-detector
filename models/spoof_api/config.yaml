@@ -1,0 +1,36 @@
+data:
+  db_ids:
+  - asv5
+  - asv19LA
+model:
+  adapter:
+    name: LNsoftmax
+    params: null
+  audio:
+    apply_trim: true
+    max_dur: 60.0
+    min_dur: 0.25
+    sampling_rate: 16000
+    trim_db: 40.0
+  classifier:
+    name: cosine
+    params: null
+  emb_model:
+    name: dnn_asp
+    params:
+      compute_std: true
+      dropout_rate: 0.2
+      emb_size: 128
+      hidden_size: 256
+      nheads: 4
+  model_weights: spoof_model.ckpt
+  one_class: true
+  upstream:
+    name: hf_ssl
+    params:
+      version: facebook
+calibrator:
+  name: logreg
+  params:
+    fake_class: False
+    model_path: calib_lr.joblib

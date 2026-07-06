@@ -1,0 +1,19 @@
+.idea/
+.vscode/
+
+.venv/
+venv/
+
+__pycache__/
+*.pyc
+
+# Proprietary model files
+models/spoof_api/facebook/model.safetensors
+models/spoof_api/spoof_model.ckpt
+models/spoof_api/calib_lr.joblib
+
+received_files/*
+!received_files/.gitkeep
+
+output_files/*
+!output_files/.gitkeep

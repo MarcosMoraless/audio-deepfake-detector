@@ -1,0 +1,15 @@
+.git
+.gitignore
+.idea
+.vscode
+.venv
+venv
+
+__pycache__/
+*.pyc
+
+received_files/*
+!received_files/.gitkeep
+
+output_files/*
+!output_files/.gitkeep

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Resultados de Análisis - ASASVI</title>
+    <meta name="description" content="Signal and Neural Processing against Spoofing Attacks and Deepfakes for Secure Voice Interaction">
+    <meta name="author" content="ASASVI">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/sigmat-logo.png') }}">
+    <link href="{{ url_for('static', filename='bootstrap.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='estilos.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <style>
+      .graph-container {
+        display: flex;
+        justify-content: space-evenly;  /* Distribuye los elementos de manera equitativa */
+        gap: 20px; /* Agrega un poco de espacio entre los gráficos */
+        margin-top: 40px; /* Espacio adicional arriba */
+      }
+
+      .graph-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px; /* Espacio por encima de los gráficos */
+      }
+
+      .circle {
+        width: 150px; /* Tamaño adecuado */
+        height: 150px; /* Tamaño adecuado */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 1;  /* Asegúrate de que el círculo esté sobre otros elementos */
+      }
+
+      .points {
+        width: 3px;
+        height: 15px;
+        background: #0007;
+        position: absolute;
+        border-radius: 3px;
+        transform: rotate(calc(var(--i)*var(--rot))) translateY(-90px);
+      }
+
+      .points.marked {
+        animation: glow 0.04s linear forwards;
+        animation-delay: calc(var(--i)*0.05s);
+      }
+
+      @keyframes glow {
+        0% {
+          background: #0007;
+          box-shadow: none;
+        }
+        100% {
+          background: var(--bgColor);
+          box-shadow: 0 0 10px var(--bgColor);
+        }
+      }
+
+      .circle .text {
+        position: absolute;
+        text-align: center;
+        color: black;
+      }
+
+      /* Evitar que los gráficos se sobrepongan con el contenido */
+      .content-wrap {
+        margin-bottom: 40px; /* Asegura espacio entre los artículos */
+      }
+
+      /* Ajustar margen de los gráficos para mayor separación con otros elementos */
+      .col-md-11 {
+        margin-bottom: 20px;
+      }
+    </style>
+
+  </head>
+  <body>
+    <div class="container">
+      <div class="col-md-11" id="fondo">
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <section class="row">
+          <div class="col-md-11 col-md-offset-1">
+            <article class="content-wrap wrap-shadow container">
+              <h3>Resultados del análisis</h3>
+              <div id="status"></div>
+              <div id="resultContainer" style="display: none;">
+                <table class="result-table table">
+                  <thead>
+                    <tr><th>Resultado</th><th>Valor</th></tr>
+                  </thead>
+                  <tbody id="resultBody"></tbody>
+                </table>
+                <!-- Gráficos de Falsificación -->
+                <div id="methodGraphs">
+                  <h4>Niveles de Falsificación según Métodos de Evaluación</h4>
+                  <div class="graph-container">
+                    <div class="graph-box">
+                      <div class="circle" id="circleMetodo1"></div>
+                    </div>
+                    <div class="graph-box">
+                      <div class="circle" id="circleMetodo2"></div>
+                    </div>
+                    <div class="graph-box">
+                      <div class="circle" id="circleMetodo3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p><br></p>
+              <p><br></p>
+            </article> <!--Fin del cuadro de contenido-->
+          </div>
+
+          <div class="col-md-11 col-md-offset-1">
+                <article class="content-wrap wrap-shadow container">
+                  <h3>ASASVI</h3>
+                  <h3 class="titulo">Signal and Neural Processing against Spoofing Attacks and Deepfakes for Secure Voice Interaction</h3>
+                  <p class="" style="margin-left: 40px;">
+                    <span style="font-size: 11.000000pt; font-family: 'Calibri',sans-serif" class="">Proyecto </span>
+                    <b>PID2022-138711OB-I00</b>&nbsp;
+                    <span style="font-size: 11.000000pt; font-family: 'Calibri',sans-serif; font-style: italic; color: rgb(50.200000%, 50.200000%, 50.200000%)" class="">
+                    <b></b>
+                    </span>
+                    <span style="font-size: 11.000000pt; font-family: 'Calibri',sans-serif" class="">financiado por MCIN/ AEI/10.13039/501100011033/ y FEDER Una manera de hacer Europa</span>
+                  <h3 class="titulo">
+                    <img src="{{ url_for('static', filename='img/micin-uefeder-aei.png') }}" alt="" style="width: 200px;">
+                  </h3>
+                  <p><b>Grupo de Investigación</b>: <a href="http://sigmat.ugr.es/" target="_blank">
+                      SigMAT, Signal Processing, Multimedia Transmission and Speech/Audio Technologies Group </a>
+                  </p>
+                  <p><b>Departamento</b>: <a target="_blank" href="http://tstc.ugr.es">
+                      Teoría de la Señal, Telemática y Comunicaciones</a> (TSTC)
+                  </p>
+                </article> <!--Fin del cuadro de contenido-->
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+  <script>
+    var archivo = "{{ archivo }}";
+  </script>
+</html>

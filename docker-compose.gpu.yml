@@ -1,0 +1,7 @@
+services:
+
+  web:
+    gpus: all
+
+  worker:
+    gpus: all

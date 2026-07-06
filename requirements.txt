@@ -1,0 +1,12 @@
+Flask
+gunicorn
+redis==6.2.0
+pydub
+conformer
+protobuf==3.20.*
+yt-dlp
+numpy
+librosa~=0.10.0
+omegaconf~=2.3.0
+scikit-learn~=1.5.0
+transformers~=4.47.0

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <!--Información general y recursos de la web-->
+    <title>Signal and Neural Processing against Spoofing Attacks and Deepfakes for Secure Voice Interaction, ASASVI</title>
+    <meta name="description" content="Signal and Neural Processing against Spoofing Attacks and Deepfakes for Secure Voice Interaction">
+    <meta name="author" content="ASASVI">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/sigmat-logo.png') }}">
+    <!--Ficheros necesarios para la correcta visualización de la página-->
+    <link href="{{ url_for('static', filename='bootstrap.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='estilos.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="col-md-11" id="fondo">
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <p><br></p>
+        <section class="row">
+          <div class="col-md-11 col-md-offset-1">
+            <article class="content-wrap wrap-shadow container">
+              <h3>Sistema de Detección Automática de Deepfakes de Voz</h3>
+              <p><br></p>
+
+                  <!-- Mensaje de error -->
+                  <div id="advertencia" class="alert alert-warning" style="{% if not advertencia %}display: none;{% endif %}">
+                    {{ advertencia }}
+                  </div>
+
+              <p><br></p>
+              <h4>Indique el fichero de audio que desea analizar</h4>
+              <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" accept=".wav, .flac, .mp3, .ogg, .m4a, .aac">
+                <br><br>
+                <h4 for="url">O introduzca la URL de un video de YouTube:</h4>
+                <input type="url" name="url" id="urlInput" placeholder="https://youtu.be/ejemplo" style="width: 100%; margin-top: 5px;">
+                <br><br>
+                <input type="submit" value="Subir y analizar">
+              </form>
+
+              <!-- Opciones avanzadas para videos largos
+              <div id="advancedOptions" style="{% if not mostrar_advanced_options %}display: none;{% endif %}">
+                <p><br></p>
+                <h4>Opciones de recorte de audio</h4>
+
+                <label for="startTime">Inicio (0:00):</label>
+                <input type="text" id="startTime" placeholder="0:00" />
+
+                <label for="endTime">Fin (0:00):</label>
+                <input type="text" id="endTime" placeholder="0:00" />
+                <br><br>
+
+                <div id="timeBar" style="width: 100%; height: 10px; background: #ddd; position: relative;">
+                  <div id="startMarker" style="position: absolute; width: 5px; height: 100%; background: red; cursor: pointer;"></div>
+                  <div id="endMarker" style="position: absolute; width: 5px; height: 100%; background: green; cursor: pointer;"></div>
+                  <div id="highlight" style="position: absolute; height: 100%; background: rgba(0, 128, 0, 0.3); z-index: -1;"></div>
+                </div>
+
+                <br>
+                <input id="submitBtn" type="submit" value="Subir y analizar" disabled>
+              </div>
+
+              -->
+
+              <p><br></p>
+              <p><br></p>
+            </article> <!--Fin del cuadro de contenido-->
+          </div>
+          <div class="col-md-11 col-md-offset-1">
+            <article class="content-wrap wrap-shadow container">
+              <h3>ASASVI</h3>
+              <h3 class="titulo">Signal and Neural Processing against Spoofing Attacks and Deepfakes for Secure Voice Interaction</h3>
+              <p class="" style="margin-left: 40px;">
+                <span style="font-size: 11.000000pt; font-family: 'Calibri',sans-serif" class="">Proyecto </span>
+                <b>PID2022-138711OB-I00</b>&nbsp;
+                <span style="font-size: 11.000000pt; font-family: 'Calibri',sans-serif; font-style: italic; color: rgb(50.200000%, 50.200000%, 50.200000%)" class="">
+                <b></b>
+                </span>
+                <span style="font-size: 11.000000pt; font-family: 'Calibri',sans-serif" class="">financiado por MCIN/ AEI/10.13039/501100011033/ y FEDER Una manera de hacer Europa</span>
+              <h3 class="titulo">
+                <img src="{{ url_for('static', filename='img/micin-uefeder-aei.png') }}" alt="" style="width: 200px;">
+              </h3>
+              <p><b>Grupo de Investigación</b>: <a href="http://sigmat.ugr.es/" target="_blank">
+                  SigMAT, Signal Processing, Multimedia Transmission and Speech/Audio Technologies Group </a>
+              </p>
+              <p><b>Departamento</b>: <a target="_blank" href="http://tstc.ugr.es">
+                  Teoría de la Señal, Telemática y Comunicaciones</a> (TSTC)
+              </p>
+            </article> <!--Fin del cuadro de contenido-->
+          </div>
+        </section> <!--Fin del contenido de la página-->
+     </div>
+    </div>
+  </body>
+</html>
